@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parte 3 – Repetições</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="voltar" href="index.html">← Início</a>
+    <h1>Parte 3 – Repetições</h1>
+    <p>Acompanhando o laço volta por volta</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Laços na tabela</h2>
+      <p>
+        Num laço, as mesmas linhas são executadas várias vezes. No teste de mesa isso aparece assim: a
+        linha da condição volta a aparecer na tabela <strong>a cada volta</strong>, com os valores
+        novos das variáveis.
+      </p>
+      <div class="destaque">
+        A condição é testada uma vez a mais do que o número de voltas. A última vez é a que dá
+        <strong>false</strong> e faz o laço parar. Não esqueça de anotar essa também.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Teste de mesa com while</h2>
+      <p>
+        Uma pessoa tem 100 reais guardados e coloca mais 20 por mês. Em quantos meses ela chega a 150
+        reais? O <code>while</code> é bom para isso, porque a gente não sabe de antemão quantas voltas
+        vão ser. Tente adivinhar antes de clicar.
+      </p>
+      <div class="mesa" data-programa="poupanca"></div>
+      <p>
+        Repare que o <code>saldo</code> final é 160 e não 150: o laço só confere a condição no começo
+        de cada volta, então a última volta passa do valor.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Teste de mesa com for</h2>
+      <p>O <code>for</code> junta as três partes do laço numa linha só, mas elas acontecem em momentos diferentes:</p>
+<pre class="num">
+for (let i = 0; i < 3; i++) {
+  // bloco
+}
+</pre>
+      <ol>
+        <li><code>let i = 0</code> roda <strong>uma vez só</strong>, no começo.</li>
+        <li><code>i &lt; 3</code> é testado. Se for false, o laço acaba.</li>
+        <li>O bloco é executado.</li>
+        <li><code>i++</code> roda no <strong>fim</strong> de cada volta, e o programa volta para o passo 2.</li>
+      </ol>
+      <p>Agora acompanhe um <code>for</code> que soma as notas de um vetor para calcular a média:</p>
+      <div class="mesa" data-programa="media"></div>
+    </section>
+
+    <section>
+      <h2>4. Dicas para não se perder</h2>
+      <ul>
+        <li>Anote a condição <strong>toda vez</strong> que ela for testada, mesmo que pareça repetitivo.</li>
+        <li>Com vetor, escreva também o valor de <code>notas[i]</code>. Fica mais fácil ver qual posição está sendo usada.</li>
+        <li>Preste atenção no valor do contador quando o laço termina. No exemplo acima, o <code>i</code> termina valendo 3, e não 2.</li>
+        <li>Se a tabela começar a repetir os mesmos valores sem parar, você achou um loop infinito (tem um exemplo na Parte 4).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Teste você mesmo</h2>
+      <p>
+        Este código calcula o fatorial de 5 (5 × 4 × 3 × 2 × 1) e mostra o valor de
+        <code>fatorial</code> no fim de cada volta. Faça a sua tabela no papel e depois compare com a saída.
+      </p>
+      <div class="editor">
+        <textarea spellcheck="false">let n = 5;
+let fatorial = 1;
+
+for (let i = 1; i <= n; i++) {
+  fatorial = fatorial * i;
+  console.log("volta", i, "→ fatorial =", fatorial);
+}</textarea>
+        <button class="executar">▶ Executar</button>
+        <pre class="saida"></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Exercícios</h2>
+      <div id="exercicios" data-parte="3"></div>
+      <p id="placar"></p>
+    </section>
+
+    <nav class="navegacao">
+      <a href="parte2.html">← Parte anterior</a>
+      <a href="parte4.html">Próxima parte →</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>Arthur Gaspar de Souza – Sistemas de Informação – UEMG Carangola</p>
+  </footer>
+
+  <script src="js/comum.js"></script>
+  <script src="js/teste-mesa.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/exercicios.js"></script>
+</body>
+</html>

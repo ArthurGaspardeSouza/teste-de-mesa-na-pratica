@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parte 1 – Variáveis e atribuição</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="voltar" href="index.html">← Início</a>
+    <h1>Parte 1 – Variáveis e atribuição</h1>
+    <p>Acompanhando valores sendo guardados, trocados e calculados</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. A regra da atribuição</h2>
+      <p>
+        Quase todo teste de mesa começa com atribuições. Para acertar, basta lembrar de uma regra:
+      </p>
+      <div class="destaque">
+        Na linha <code>variavel = expressão;</code> o computador <strong>primeiro calcula o lado
+        direito</strong>, usando os valores que as variáveis têm <strong>naquele momento</strong>, e
+        <strong>depois guarda o resultado</strong> na variável da esquerda. O valor antigo é apagado.
+      </div>
+      <p>
+        Por isso o <code>=</code> se lê como <strong>"recebe"</strong>, e não como "é igual a". A linha
+        <code>pontos = pontos + 5</code> não é uma equação: quer dizer "pontos recebe o valor atual de
+        pontos mais 5".
+      </p>
+      <p>Na tabela do teste de mesa, cada variável tem uma coluna e cada linha executada vira uma linha da tabela:</p>
+<pre class="num">
+let pontos = 10;
+pontos = pontos + 5;
+pontos = pontos * 2;
+</pre>
+      <div class="tabela">
+        <table>
+          <tr><th>Linha</th><th>Conta feita</th><th>pontos</th></tr>
+          <tr><td>1</td><td>—</td><td>10</td></tr>
+          <tr><td>2</td><td>10 + 5</td><td>15</td></tr>
+          <tr><td>3</td><td>15 * 2</td><td>30</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Teste de mesa passo a passo</h2>
+      <p>
+        Uma loja vende 3 unidades de um produto de 20 reais e depois dá 5 reais de desconto no preço.
+        Antes de clicar, tente responder: <strong>qual vai ser o valor mostrado na linha 6?</strong>
+      </p>
+      <div class="mesa" data-programa="compra"></div>
+      <p>
+        O ponto principal está na linha 4: quando <code>preco</code> muda, <code>total</code>
+        <strong>não</strong> muda junto. Uma variável só muda na linha em que ela recebe um valor novo.
+        Esse é um dos enganos mais comuns de quem está começando.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Trocando o valor de duas variáveis</h2>
+      <p>
+        Para trocar os valores de <code>a</code> e <code>b</code>, não dá para fazer só
+        <code>a = b</code> e <code>b = a</code>: quando a primeira linha roda, o valor antigo de
+        <code>a</code> se perde. A solução é guardar uma cópia numa variável auxiliar. Acompanhe:
+      </p>
+      <div class="mesa" data-programa="troca"></div>
+      <p>
+        Na Parte 4 tem o teste de mesa da versão errada, para você ver exatamente onde o valor se perde.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Texto ou número?</h2>
+      <p>
+        No teste de mesa, escreva os textos <strong>com aspas</strong>. Isso ajuda a lembrar que
+        <code>"5"</code> é diferente de <code>5</code>:
+      </p>
+<pre class="num">
+let a = 5;
+let b = "5";
+let c = a + a;
+let d = b + a;
+</pre>
+      <div class="tabela">
+        <table>
+          <tr><th>Linha</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>
+          <tr><td>1</td><td>5</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td>5</td><td>"5"</td><td></td><td></td></tr>
+          <tr><td>3</td><td>5</td><td>"5"</td><td>10</td><td></td></tr>
+          <tr><td>4</td><td>5</td><td>"5"</td><td>10</td><td>"55"</td></tr>
+        </table>
+      </div>
+      <p>Quando um dos lados do <code>+</code> é texto, ele junta os valores em vez de somar.</p>
+    </section>
+
+    <section>
+      <h2>5. Teste você mesmo</h2>
+      <p>
+        Faça o teste de mesa deste código <strong>no papel</strong> primeiro. Depois clique em
+        <strong>Executar</strong> e confira se você acertou. Se quiser, mude os valores e tente de novo.
+      </p>
+      <div class="editor">
+        <textarea spellcheck="false">let a = 3;
+let b = a + 4;
+a = b * 2;
+b = b - a;
+
+console.log("a =", a);
+console.log("b =", b);</textarea>
+        <button class="executar">▶ Executar</button>
+        <pre class="saida"></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Exercícios</h2>
+      <p>Use o teste de mesa para responder. Vale fazer a tabela no papel.</p>
+      <div id="exercicios" data-parte="1"></div>
+      <p id="placar"></p>
+    </section>
+
+    <nav class="navegacao">
+      <a href="index.html">← Início</a>
+      <a href="parte2.html">Próxima parte →</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>Arthur Gaspar de Souza – Sistemas de Informação – UEMG Carangola</p>
+  </footer>
+
+  <script src="js/comum.js"></script>
+  <script src="js/teste-mesa.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/exercicios.js"></script>
+</body>
+</html>

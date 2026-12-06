@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste de Mesa na Prática</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Teste de Mesa na Prática</h1>
+    <p>Aprenda a pensar como o computador: acompanhe o código linha por linha e encontre os erros.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>O que é teste de mesa?</h2>
+      <p>
+        Teste de mesa é <strong>executar o código "na mão"</strong>, sem o computador. A gente lê uma
+        linha por vez, do jeito que o computador faria, e vai anotando numa tabela o valor de cada
+        variável e o que aparece na tela.
+      </p>
+      <p>
+        O nome vem de quando os programadores faziam isso com papel e lápis, na mesa. Hoje ainda é
+        um dos jeitos mais simples de entender o que um código faz de verdade.
+      </p>
+      <div class="destaque">
+        A pergunta do teste de mesa não é "o que eu queria que o código fizesse?", e sim
+        <strong>"o que o código realmente faz?"</strong>.
+      </div>
+    </section>
+
+    <section>
+      <h2>Veja funcionando</h2>
+      <p>
+        Clique em <strong>Próxima linha</strong>. A linha amarela é a que acabou de ser executada, e a
+        tabela mostra como ficaram as variáveis. Os valores que mudaram ficam em destaque.
+      </p>
+      <div class="mesa" data-programa="demo"></div>
+    </section>
+
+    <section>
+      <h2>Por que isso ajuda?</h2>
+      <ul>
+        <li><strong>Você entende o código em vez de decorar.</strong> Fica claro o que cada linha faz e em que ordem.</li>
+        <li><strong>Você acha erros de lógica.</strong> Muitos erros não dão mensagem nenhuma: o programa roda, mas dá o resultado errado. O teste de mesa mostra em que linha o valor saiu do esperado.</li>
+        <li><strong>Ajuda nas provas.</strong> Questões do tipo "qual o valor de x no final?" são resolvidas com teste de mesa.</li>
+        <li><strong>Prepara para o depurador.</strong> As ferramentas de depuração (debugger) fazem a mesma coisa: executam linha por linha e mostram as variáveis.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Como fazer, em 4 passos</h2>
+      <ol>
+        <li>Numere as linhas do código.</li>
+        <li>Faça uma tabela com uma coluna para cada variável e uma para a saída (o que aparece na tela).</li>
+        <li>Execute uma linha por vez, na ordem em que o computador executaria. Anote o novo valor sempre que uma variável mudar.</li>
+        <li>No final, compare o resultado com o que você esperava. Se for diferente, a tabela mostra onde deu errado.</li>
+      </ol>
+      <div class="alerta">
+        Dica: não pule linhas "óbvias". A maioria dos erros está justamente na linha que a gente achou
+        que não precisava conferir.
+      </div>
+    </section>
+
+    <section>
+      <h2>Conteúdo</h2>
+      <a class="card" href="parte1.html">
+        <strong>Parte 1 – Variáveis e atribuição</strong>
+        <span>Acompanhar valores sendo guardados, trocados e calculados.</span>
+      </a>
+      <a class="card" href="parte2.html">
+        <strong>Parte 2 – Condições</strong>
+        <span>Descobrir qual caminho o programa segue e por quê.</span>
+      </a>
+      <a class="card" href="parte3.html">
+        <strong>Parte 3 – Repetições</strong>
+        <span>Acompanhar o laço volta por volta.</span>
+      </a>
+      <a class="card" href="parte4.html">
+        <strong>Parte 4 – Caça ao erro</strong>
+        <span>Usar o teste de mesa para encontrar erros comuns de lógica.</span>
+      </a>
+    </section>
+
+    <section>
+      <h2>Para quem é</h2>
+      <p>
+        Para quem está começando a programar: estudantes do primeiro período de Computação e Sistemas
+        de Informação e alunos de cursos técnicos em Informática. Os exemplos usam JavaScript, mas o
+        teste de mesa funciona do mesmo jeito em qualquer linguagem.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Arthur Gaspar de Souza – Sistemas de Informação – UEMG Carangola</p>
+  </footer>
+
+  <script src="js/comum.js"></script>
+  <script src="js/teste-mesa.js"></script>
+</body>
+</html>

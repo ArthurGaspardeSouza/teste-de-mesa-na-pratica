@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parte 4 – Caça ao erro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="voltar" href="index.html">← Início</a>
+    <h1>Parte 4 – Caça ao erro</h1>
+    <p>Usando o teste de mesa para encontrar erros de lógica</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Como caçar um erro</h2>
+      <p>
+        Erro de lógica é aquele em que o programa roda sem reclamar, mas faz a coisa errada. O
+        computador não avisa nada, então quem tem que achar é você. O caminho é sempre o mesmo:
+      </p>
+      <ol>
+        <li>Leia o que o código <strong>deveria</strong> fazer.</li>
+        <li>Faça o teste de mesa e veja o que ele <strong>realmente</strong> faz.</li>
+        <li>A primeira linha da tabela em que o valor sai do esperado é onde está o erro.</li>
+      </ol>
+      <p>
+        Em cada caso abaixo, tente achar o erro só lendo o código. Depois use o teste de mesa para
+        confirmar e só então abra a resposta.
+      </p>
+    </section>
+
+    <section>
+      <div class="caso">
+        <h3>Caso 1: o programa que não termina</h3>
+        <p><strong>Deveria:</strong> mostrar 1, 2, 3 e depois "Fim".</p>
+        <div class="mesa" data-programa="infinito"></div>
+        <details>
+          <summary>Qual é o erro?</summary>
+          <p>
+            <strong>Loop infinito.</strong> Nenhuma linha dentro do <code>while</code> muda o valor
+            de <code>i</code>. Ele fica 1 para sempre, e <code>1 &lt;= 3</code> nunca fica falso. Na
+            tabela, isso aparece como linhas que se repetem com os mesmos valores. A correção é
+            atualizar o contador dentro do laço:
+          </p>
+<pre class="num">
+let i = 1;
+while (i <= 3) {
+  console.log(i);
+  i++;
+}
+console.log("Fim");
+</pre>
+        </details>
+      </div>
+
+      <div class="caso">
+        <h3>Caso 2: todo mundo tem 18 anos</h3>
+        <p><strong>Deveria:</strong> mostrar "Tem 18 anos" só se a idade for 18. Aqui a idade é 30.</p>
+        <div class="mesa" data-programa="atribuicao"></div>
+        <details>
+          <summary>Qual é o erro?</summary>
+          <p>
+            <strong>Usou <code>=</code> no lugar de <code>===</code>.</strong> Um <code>=</code> só é
+            atribuição: a linha 2 guarda 18 em <code>idade</code>. O teste de mesa denuncia isso,
+            porque a coluna <code>idade</code> muda numa linha que deveria só fazer uma pergunta.
+          </p>
+<pre class="num">
+let idade = 30;
+if (idade === 18) {
+  console.log("Tem 18 anos");
+}
+console.log(idade);
+</pre>
+        </details>
+      </div>
+
+      <div class="caso">
+        <h3>Caso 3: nota 9 na recuperação</h3>
+        <p><strong>Deveria:</strong> mostrar "Aprovado" para nota 6 ou mais, "Recuperação" de 4 a 5,9 e "Reprovado" abaixo de 4.</p>
+        <div class="mesa" data-programa="ordem"></div>
+        <details>
+          <summary>Qual é o erro?</summary>
+          <p>
+            <strong>Ordem errada no <code>else if</code>.</strong> O programa para na primeira
+            condição verdadeira, e qualquer nota maior ou igual a 6 também é maior ou igual a 4. A
+            condição mais restrita tem que vir primeiro:
+          </p>
+<pre class="num">
+let nota = 9;
+if (nota >= 6) {
+  console.log("Aprovado");
+} else if (nota >= 4) {
+  console.log("Recuperação");
+} else {
+  console.log("Reprovado");
+}
+</pre>
+        </details>
+      </div>
+
+      <div class="caso">
+        <h3>Caso 4: a soma que não soma</h3>
+        <p><strong>Deveria:</strong> somar as notas e chegar em 21 (5 + 7 + 9).</p>
+        <div class="mesa" data-programa="acumulador"></div>
+        <details>
+          <summary>Qual é o erro?</summary>
+          <p>
+            <strong>Acumulador criado dentro do laço.</strong> O <code>let soma = 0</code> roda em
+            toda volta, então a soma recomeça do zero a cada nota. Na tabela dá para ver a coluna
+            <code>soma</code> voltando a 0. O acumulador tem que ser criado antes do laço:
+          </p>
+<pre class="num">
+let notas = [5, 7, 9];
+let soma = 0;
+for (let i = 0; i < notas.length; i++) {
+  soma = soma + notas[i];
+}
+console.log(soma);
+</pre>
+        </details>
+      </div>
+
+      <div class="caso">
+        <h3>Caso 5: a soma que dá NaN</h3>
+        <p><strong>Deveria:</strong> somar as notas e mostrar 24 (6 + 8 + 10).</p>
+        <div class="mesa" data-programa="indice"></div>
+        <details>
+          <summary>Qual é o erro?</summary>
+          <p>
+            <strong>Esqueceu que o índice do vetor começa em 0.</strong> Começando em 1, a primeira
+            nota é pulada. E com <code>&lt;=</code>, o laço tenta usar <code>notas[3]</code>, que não
+            existe e vale <code>undefined</code>. Qualquer conta com <code>undefined</code> dá
+            <code>NaN</code>. O certo é ir de 0 até <code>length - 1</code>:
+          </p>
+<pre class="num">
+let notas = [6, 8, 10];
+let soma = 0;
+for (let i = 0; i < notas.length; i++) {
+  soma = soma + notas[i];
+}
+console.log(soma);
+</pre>
+        </details>
+      </div>
+
+      <div class="caso">
+        <h3>Caso 6: a troca que não troca</h3>
+        <p><strong>Deveria:</strong> trocar os valores, deixando a = 3 e b = 10.</p>
+        <div class="mesa" data-programa="trocaErrada"></div>
+        <details>
+          <summary>Qual é o erro?</summary>
+          <p>
+            <strong>O valor de <code>a</code> se perde na linha 3.</strong> Quando <code>a</code>
+            recebe <code>b</code>, o 10 é apagado e não sobra cópia dele. Falta uma variável auxiliar,
+            como na Parte 1:
+          </p>
+<pre class="num">
+let a = 10;
+let b = 3;
+let aux = a;
+a = b;
+b = aux;
+console.log(a, b);
+</pre>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Conserte você mesmo</h2>
+      <p>
+        Este código deveria mostrar <strong>Média: 7</strong>, mas mostra outra coisa. Execute, faça o
+        teste de mesa para achar a linha com problema, corrija e execute de novo.
+      </p>
+      <div class="alerta">
+        Cuidado para não criar um loop infinito aqui: se isso acontecer a página trava e você vai
+        precisar recarregar.
+      </div>
+      <div class="editor">
+        <textarea spellcheck="false">let notas = [6, 7, 8];
+let soma = 0;
+
+for (let i = 0; i <= notas.length; i++) {
+  soma = soma + notas[i];
+}
+
+console.log("Média:", soma / notas.length);</textarea>
+        <button class="executar">▶ Executar</button>
+        <pre class="saida"></pre>
+      </div>
+      <details>
+        <summary>Ver dica</summary>
+        <p>
+          Anote o valor de <code>i</code> e de <code>notas[i]</code> em cada volta. O que acontece
+          quando <code>i</code> chega em 3?
+        </p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Exercícios</h2>
+      <div id="exercicios" data-parte="4"></div>
+      <p id="placar"></p>
+    </section>
+
+    <nav class="navegacao">
+      <a href="parte3.html">← Parte anterior</a>
+      <a href="index.html">Voltar ao início</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>Arthur Gaspar de Souza – Sistemas de Informação – UEMG Carangola</p>
+  </footer>
+
+  <script src="js/comum.js"></script>
+  <script src="js/teste-mesa.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/exercicios.js"></script>
+</body>
+</html>

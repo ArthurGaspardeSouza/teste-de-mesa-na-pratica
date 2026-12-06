@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parte 2 – Condições</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="voltar" href="index.html">← Início</a>
+    <h1>Parte 2 – Condições</h1>
+    <p>Qual caminho o programa segue, e por quê</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Anotando as perguntas</h2>
+      <p>
+        Quando o código tem um <code>if</code>, o teste de mesa ganha mais uma tarefa: anotar
+        <strong>a pergunta</strong> que o programa faz e <strong>a resposta</strong> (true ou false). É
+        a resposta que decide quais linhas vão rodar e quais vão ser puladas.
+      </p>
+<pre class="num">
+let temperatura = 33;
+if (temperatura > 30) {
+  console.log("Beba água!");
+}
+console.log("Fim");
+</pre>
+      <div class="tabela">
+        <table>
+          <tr><th>Linha</th><th>temperatura</th><th>Pergunta</th><th>Saída</th></tr>
+          <tr><td>1</td><td>33</td><td></td><td></td></tr>
+          <tr><td>2</td><td>33</td><td>33 &gt; 30 → true</td><td></td></tr>
+          <tr><td>3</td><td>33</td><td></td><td>Beba água!</td></tr>
+          <tr><td>5</td><td>33</td><td></td><td>Fim</td></tr>
+        </table>
+      </div>
+      <p>
+        Se <code>temperatura</code> fosse 25, a resposta da linha 2 seria false e a tabela iria direto
+        da linha 2 para a linha 5. <strong>Linha pulada não entra na tabela.</strong>
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Teste de mesa com if / else if / else</h2>
+      <p>
+        Para ser aprovado, o aluno precisa de nota 6 e frequência de 75%. Com nota a partir de 4 ele
+        vai para a recuperação. Acompanhe com nota 5 e frequência 80. Depois troque os valores e
+        repare como a linha amarela pula partes diferentes do código.
+      </p>
+      <div class="mesa" data-programa="situacao"></div>
+      <p>
+        Duas coisas para reparar: o programa testa as condições <strong>de cima para baixo</strong> e
+        <strong>para na primeira verdadeira</strong>. Depois disso, os outros blocos são pulados sem
+        nem serem testados.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Testando vários casos</h2>
+      <p>
+        Um teste de mesa só mostra um caminho. Para ter certeza de que uma condição está certa, faça o
+        teste com valores diferentes, principalmente os <strong>valores do limite</strong> (aqui, a
+        nota 6, a nota 4 e a frequência 75).
+      </p>
+      <div class="tabela">
+        <table>
+          <tr><th>nota</th><th>freq</th><th>Caminho seguido</th><th>Resultado</th></tr>
+          <tr><td>8</td><td>90</td><td>if</td><td>Aprovado</td></tr>
+          <tr><td>6</td><td>75</td><td>if (limite: 6 &gt;= 6 e 75 &gt;= 75)</td><td>Aprovado</td></tr>
+          <tr><td>5</td><td>80</td><td>else if</td><td>Recuperação</td></tr>
+          <tr><td>4</td><td>80</td><td>else if (limite: 4 &gt;= 4)</td><td>Recuperação</td></tr>
+          <tr><td>3</td><td>90</td><td>else</td><td>Reprovado</td></tr>
+          <tr><td>7</td><td>60</td><td>else if</td><td>Recuperação</td></tr>
+        </table>
+      </div>
+      <div class="alerta">
+        Olha a última linha: com frequência 60 o aluno vai para a recuperação, porque o
+        <code>else if</code> só olha a nota. Será que era isso que a escola queria? O teste de mesa
+        mostra <strong>o que o código faz</strong>. Decidir se está certo é com você.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. E, OU e NÃO</h2>
+      <p>Quando a pergunta tem mais de uma parte, resolva cada parte e depois junte:</p>
+      <div class="tabela">
+        <table>
+          <tr><th>Operador</th><th>Quando dá true</th><th>Exemplo</th><th>Resultado</th></tr>
+          <tr><td><code>&amp;&amp;</code> (E)</td><td>as duas partes são true</td><td><code>8 &gt;= 6 &amp;&amp; 60 &gt;= 75</code></td><td>true &amp;&amp; false → false</td></tr>
+          <tr><td><code>||</code> (OU)</td><td>pelo menos uma parte é true</td><td><code>5 &lt; 6 || 5 &gt; 60</code></td><td>true || false → true</td></tr>
+          <tr><td><code>!</code> (NÃO)</td><td>inverte o resultado</td><td><code>!(5 &gt; 3)</code></td><td>!true → false</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Teste você mesmo</h2>
+      <p>
+        Antes de executar, faça o teste de mesa: qual bloco vai rodar? Qual o total? Depois teste com
+        <code>compra</code> valendo 250, 100 e 99.
+      </p>
+      <div class="editor">
+        <textarea spellcheck="false">let compra = 120;
+let desconto = 0;
+
+if (compra >= 200) {
+  desconto = 20;
+} else if (compra >= 100) {
+  desconto = 10;
+}
+
+let total = compra - desconto;
+console.log("Desconto:", desconto);
+console.log("Total:", total);</textarea>
+        <button class="executar">▶ Executar</button>
+        <pre class="saida"></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Exercícios</h2>
+      <div id="exercicios" data-parte="2"></div>
+      <p id="placar"></p>
+    </section>
+
+    <nav class="navegacao">
+      <a href="parte1.html">← Parte anterior</a>
+      <a href="parte3.html">Próxima parte →</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>Arthur Gaspar de Souza – Sistemas de Informação – UEMG Carangola</p>
+  </footer>
+
+  <script src="js/comum.js"></script>
+  <script src="js/teste-mesa.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/exercicios.js"></script>
+</body>
+</html>
